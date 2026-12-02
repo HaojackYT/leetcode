@@ -19,6 +19,49 @@
 
 class Solution {
     public TreeNode buildTree(int[] preorder, int[] inorder) {
+        // preorder = [3,9,20,15,7]
+        // inorder = [9,3,15,20,7], n_inorder = 5
+        // root = (MIN_VALUE, null, null)
+        // stack = [(MIN_VALUE, null, null)]
+        // preorder_index = 0, inorder_index = 0
+        // node = null, current = root
+
+        // inorder_index = 0 < 5 (n_inorder)
+        // Case 3: node == null
+        // current = preorder[preorder_index = 0] = (3, null, null)
+        // root.left = current
+        // stack = [(MIN_VALUE, 3, null), (3, null, null), ]
+        // preorder_index = 1, inorder_index = 0
+
+        // inorder_index = 0 < 5 (n_inorder)
+        // Case 3:
+        // current = preorder[preorder_index = 1] = (9, null, null)
+        // stack.peek().left (3.left) = current
+        // stack = [(MIN_VALUE, 3, null), (3, 9, null), (9, null, null)]
+        // preorder_index = 2, inorder_index = 0
+
+        // inorder_index = 0 < 5 (n_inorder)
+        // Case 1: stack.peek().val (9) == inorder[inorder_index = 0] (9)
+        // node = stack.pop() = (9, null, null)
+        // stack = [(MIN_VALUE, 3, null), (3, 9, null)]
+        // preorder_index = 2, inorder_index = 1
+
+        // inorder_index = 1 < 5 (n_inorder)
+        // Case 1: stack.peek().val (3) == inorder[inorder_index = 1] (3)
+        // node = stack.pop() = (3, 9, null)
+        // stack = [(MIN_VALUE, 3, null)]
+        // preorder_index = 2, inorder_index = 2
+
+        // inorder_index = 2 < 5 (n_inorder)
+        // Case 2: node != null
+        // current = preorder[preorder_index = 2] = (20, null, null)
+        // node.right (3.right) = current
+        // node = null
+        // stack = [(MIN_VALUE, 3, 20), (20, null, null)]
+        // preorder_index = 3, inorder_index = 2
+
+        // ...
+
         // Contains the nodes whose left subtree has been constructed, but
         // the right subtree has not been constructed yet
         Stack<TreeNode> stack = new Stack<>();
@@ -62,7 +105,6 @@ class Solution {
         return root.left;
     }
 }
-
 // Recursive DFS Preorder Construct
 // Time Complexity: O(n^2)
 // Search for each node's index in the inorder array O(n) x n nodes
