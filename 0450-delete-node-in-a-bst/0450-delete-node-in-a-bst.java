@@ -23,6 +23,32 @@ class Solution {
             return null;
         }
 
+        // root = [5,3,6,2,4,null,7], key = 3
+
+        // 1. Search for the node to remove
+        // current = 5, parent = null
+        // while (current != null && current.val != key)
+        // current = 3, parent = 5
+
+        // 2. If the node is found, delete the node
+
+        // Case 2: The left child of `parent` is the node to be deleted
+        // if (parent(5).left == current(3))
+        // parent(5).left = delete(current(3))
+
+        // delete(current(3))
+        // Case 4: The node has both left and right children
+        // Case 4.1: successor is the direct right child of the node to be deleted
+        // successor = current(3).right = 4
+        // parent = null
+        // successor(4).left = current(3).left = 2
+        // return successor(4)
+
+        // Case 2 (continue): The left child of `parent` is the node to be deleted
+        // parent(5).left = successor(4)
+
+        // return root(5)
+        
         // 1. Search for the node to remove
         TreeNode current = root, parent = null;
         while (current != null && current.val != key) {
